@@ -71,6 +71,9 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#5ab4ff,#9ee3ff);-webki
    reduced-motion visitors or to a partner already signed in. Behind the hero, a live network keeps moving. */
 #intro{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(1200px 700px at 50% 45%,#0b2c55 0,#040d1c 70%);display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,transform .8s ease;overflow:hidden}
 #intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
+/* Lewis, 11/30: Patrick could not add loads. #intro's display:flex beat its own [hidden], so a signed-in partner
+   (who never plays the intro) got a full-screen overlay over the whole desk. Hidden means gone. */
+#intro[hidden]{display:none!important}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
 #intro .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(124,196,255,.05) 0 1px,transparent 1px 4px)}
 #intro .hudtxt{position:absolute;left:clamp(16px,4vw,48px);top:clamp(16px,5vh,48px);font:600 clamp(.7rem,1.6vw,.95rem)/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#9fd4ff;text-transform:uppercase;white-space:pre;text-shadow:0 0 12px rgba(47,155,255,.6)}
@@ -505,22 +508,49 @@ tr.new td{animation:flash 1.6s ease}
   };
 
   /* ---------- bulk ---------- */
-  var bulk = [];
+  var bulk = [], lastCols = [];
   var HEAD = [
-    ["originCity", /^(origin|pick ?up|shipper|from)( ?city)?$/i], ["originState", /^(origin|pick ?up|shipper|from) ?(state|st)$/i],
-    ["destCity", /^(dest(ination)?|deliver(y)?|consignee|to|drop)( ?city)?$/i], ["destState", /^(dest(ination)?|deliver(y)?|consignee|to|drop) ?(state|st)$/i],
-    ["pickupDate", /^(pick ?up|ship|ready|load)( ?date)?$/i], ["deliveryDate", /^(deliver(y)?|due|drop)( ?date)?$/i],
+    /* Header names are normalized first (see normKey): lower case, "_ - . / # :" become spaces, words in
+       parentheses dropped. Lewis, 11/30: a partner could not upload his own spreadsheet ("origin_city" and
+       the like never matched), so these take the names freight people actually use. */
+    ["originState", /^(origin|orig|o|pick ?up|pu|shipper|ship ?from|from|origin location|pick ?up location) ?(state|st|province|prov)$/i],
+    ["destState", /^(dest(ination)?|dst|d|deliver(y)?|del|consignee|receiver|ship ?to|to|drop|drop ?off|destination location|delivery location) ?(state|st|province|prov)$/i],
+    ["originCity", /^(origin|orig|o|pick ?up|pu|shipper|ship ?from|from|origin location|pick ?up location|pick ?up point)( ?city)?$/i],
+    ["destCity", /^(dest(ination)?|dst|d|deliver(y)?|del|consignee|receiver|ship ?to|to|drop|drop ?off|destination location|delivery location)( ?city)?$/i],
+    ["pickupDate", /^(pick ?up|pu|ship|ready|load|avail(able)?)( ?date| ?day)?$|^(pick ?up|pu|ship|ready) (date|day)$/i], ["deliveryDate", /^(deliver(y)?|del|due|drop)( ?date| ?day| ?by)?$/i],
     ["equipment", /^(equip(ment)?|trailer( ?type)?|truck( ?type)?)$/i], ["loadType", /^(load ?type|type|ftl ?\/ ?ltl|mode)$/i],
-    ["weightLb", /^(weight|wt|lbs?|weight ?\(lb\))$/i], ["lengthFt", /^(length|feet|ft|length ?\(ft\))$/i], ["commodity", /^(commodity|product|description|freight)$/i],
-    ["rate", /^(rate|pay|price|amount|linehaul)( ?\(\$\))?$/i], ["ref", /^(ref(erence)?|load ?#?|load ?number|po|pro|order)$/i], ["notes", /^(notes?|comments?|instructions?)$/i], ["hazmat", /^(haz(mat)?)$/i],
+    ["weightLb", /^(weight|wt|lbs?|pounds|gross weight|total weight)( lbs?)?$/i], ["lengthFt", /^(length|feet|ft|trailer length)( ft)?$/i], ["commodity", /^(commodity|product|description|freight|goods|item|items)$/i],
+    ["rate", /^(rate|pay|price|amount|linehaul|line haul|all in|all in rate|offer|budget|target rate)( usd)?$/i], ["ref", /^(ref(erence)?|ref no|ref number|load|load no|load number|load id|po|po number|pro|order|order number|shipment|shipment id)$/i], ["notes", /^(notes?|comments?|instructions?)$/i], ["hazmat", /^(haz(mat)?)$/i],
   ];
   var EQMAP = [[/step|sd\b/i, "STEPDECK"], [/conest/i, "CONESTOGA"], [/hot ?shot/i, "HOTSHOT"], [/reef|refrig/i, "REEFER"], [/van|dry/i, "VAN"], [/power/i, "POWERONLY"], [/flat|fb\b/i, "FLATBED"]];
   function splitCitySt(v) { var m = String(v || "").match(/^\s*(.+?)[,\s]+([A-Za-z]{2})(?:\s+\d{5})?\s*$/); return m ? [m[1].trim(), m[2].toUpperCase()] : [String(v || "").trim(), ""]; }
   function isoDay(v) { if (!v) return ""; if (typeof v === "number") { var d0 = new Date(Math.round((v - 25569) * 864e5)); return d0.toISOString().slice(0, 10); } var d = new Date(v); return isNaN(d) ? String(v) : d.toISOString().slice(0, 10); }
+  function normKey(k) { return String(k || "").replace(/\([^)]*\)/g, " ").toLowerCase().replace(/[_\-.\/#:*]+/g, " ").replace(/\s+/g, " ").trim(); }
+  function headerMap(keys) {
+    var map = {};
+    keys.forEach(function (k) { var kk = normKey(k); HEAD.some(function (h) { if (h[1].test(kk) && !map[h[0]]) { map[h[0]] = k; return true; } return false; }); });
+    return map;
+  }
+  /* A sheet with a title or notes above the real header row: find the first row (of the top ten) whose cells
+     name both an origin and a destination, and read from there. */
+  function rowsFromSheet(ws) {
+    var rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+    var m = rows.length ? headerMap(Object.keys(rows[0])) : {};
+    if (m.originCity && m.destCity) return rows;
+    var grid = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+    for (var i = 0; i < Math.min(10, grid.length); i++) {
+      var hm = headerMap(grid[i].map(String));
+      if (hm.originCity && hm.destCity) {
+        var head = grid[i].map(String);
+        return grid.slice(i + 1).map(function (r) { var o = {}; head.forEach(function (h, j) { if (h) o[h] = r[j]; }); return o; });
+      }
+    }
+    return rows;
+  }
   function mapRows(rows) {
     if (!rows.length) return [];
     var keys = Object.keys(rows[0]), map = {};
-    keys.forEach(function (k) { var kk = k.trim(); HEAD.some(function (h) { if (h[1].test(kk) && !map[h[0]]) { map[h[0]] = k; return true; } return false; }); });
+    keys.forEach(function (k) { var kk = normKey(k); HEAD.some(function (h) { if (h[1].test(kk) && !map[h[0]]) { map[h[0]] = k; return true; } return false; }); });
     return rows.map(function (r) {
       var l = {}; Object.keys(map).forEach(function (f) { l[f] = r[map[f]]; });
       if (l.originCity && !l.originState) { var o = splitCitySt(l.originCity); l.originCity = o[0]; l.originState = o[1]; }
@@ -542,14 +572,14 @@ tr.new td{animation:flash 1.6s ease}
     rd.onload = function (e) {
       try {
         var wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
-        var rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
-        bulk = mapRows(rows).slice(0, 300); showBulk();
+        var rows = rowsFromSheet(wb.Sheets[wb.SheetNames[0]]);
+        bulk = mapRows(rows).slice(0, 300); lastCols = rows.length ? Object.keys(rows[0]).filter(Boolean).slice(0, 12) : []; showBulk();
       } catch (x) { $("bkErr").textContent = "Could not read that file. Try the template."; }
     };
     rd.readAsArrayBuffer(f);
   }
   function showBulk() {
-    if (!bulk.length) { $("bkErr").textContent = "No loads found. Use the template's column names."; return; }
+    if (!bulk.length) { $("preview").classList.add("hidden"); $("drop").classList.remove("hidden"); $("bkErr").textContent = "We couldn't find the origin and destination columns" + (lastCols.length ? " (your columns: " + lastCols.join(", ") + ")" : "") + ". Name them Origin City, Origin State, Destination City, Destination State, or use the template. Or email the list to the team and we'll load it: 706-417-9097."; return; }
     var good = bulk.filter(function (l) { return l.ok; }).length;
     $("prevCount").innerHTML = "<b>" + bulk.length + "</b> loads read · <b>" + good + "</b> ready" + (good < bulk.length ? " · <span style='color:#ffb3b3'>" + (bulk.length - good) + " need a city and state</span>" : "");
     $("prevBody").innerHTML = bulk.map(function (l) {
@@ -621,7 +651,7 @@ tr.new td{animation:flash 1.6s ease}
   /* the opening: once per visit, never for a signed-in partner or a reduced-motion visitor */
   var seen=false;try{seen=sessionStorage.getItem('lbr_partner_intro')==='1'||!!localStorage.getItem('lbr_partner_token')}catch(e){}
   var ov=document.getElementById('intro');
-  if(reduce||seen||!ov){revealHero();return}
+  if(reduce||seen||!ov){if(ov)ov.remove();revealHero();return}
   try{sessionStorage.setItem('lbr_partner_intro','1')}catch(e){}
   ov.hidden=false;document.documentElement.style.overflow='hidden';
   var done=false;function finish(){if(done)return;done=true;ov.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){ov.remove()},850);revealHero()}
