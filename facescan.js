@@ -19,7 +19,9 @@
  * what is recorded and who gets it, before the camera opens.
  * NO CAMERA ON THE DEVICE (many office computers): the request goes through, flagged "no camera".
  * CAMERA REFUSED: the request waits; the visitor can allow it, or call 706-417-9097.
- * STOPPED AT THE SCAN (Cancel, camera refused, page closed): Lewis is told with the name and phone
+ * NO CANCEL (Lewis, 12/1: "Canceling is not allowed. This is how spam reaches me"): the only way on is the
+ * scan, or the phone number on the card. STOPPED AT THE SCAN (camera refused, page closed) is recorded
+ * quietly in the Face Scans list, never pushed. The old note: Lewis is told with the name and phone
  * typed so far, so he can call. "I can't miss an opportunity to retain a customer" (9/25).
  * FAIL OPEN: any error in here lets the form send. A broken scan must never cost Lewis a lead.
  */
@@ -73,10 +75,9 @@
       '<div class="sc" id="fs-sc"><div class="rb r1"></div><div class="rb r2"></div><div class="tk"><svg viewBox="0 0 100 100"><circle class="b" cx="50" cy="50" r="47.5"/><circle class="f" id="fs-fg" cx="50" cy="50" r="47.5"/></svg></div><div class="fc"><video id="fs-v" autoplay playsinline muted></video><div class="ln"></div></div></div>' +
       '<div class="hd" id="fs-hd">A 9-second face scan</div><div class="sb" id="fs-sb"></div>' +
       '<p id="fs-nt">🔴 This records a short video and three photos of your face to confirm a real person is sending this request. They go only to ' + ORG + ', with your request. By tapping Begin face scan you agree to this.</p>' +
-      '<button class="go" id="fs-go">Begin face scan</button><button class="no" id="fs-no">Cancel</button>' +
+      '<button class="go" id="fs-go">Begin face scan</button>' +
       '<p>Prefer to talk? <a href="tel:+17064179097">Call 706-417-9097</a></p></div>';
     document.body.appendChild(ov);
-    ov.querySelector("#fs-no").onclick = function () { stopped("tapped Cancel"); busy = false; pending = null; close(); };
     ov.querySelector("#fs-go").onclick = begin;
   }
   function send(body) { body.form = FORM; body.path = location.pathname; var w = who((pending && pending.root) || document); body.name = w.name; body.email = w.email; body.phone = w.phone;
@@ -88,7 +89,7 @@
     var go = ov.querySelector("#fs-go"), hd = ov.querySelector("#fs-hd"), nt = ov.querySelector("#fs-nt");
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { hd.textContent = "Sending your request…"; return send({ noCam: true, why: "unsupported" }); }
     go.disabled = true; go.textContent = "Opening your camera…";
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false }).then(function (st) { stream = st; ov.querySelector("#fs-v").srcObject = st; go.style.display = "none"; ov.querySelector("#fs-no").style.display = "none"; setTimeout(run, 900); })
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false }).then(function (st) { stream = st; ov.querySelector("#fs-v").srcObject = st; go.style.display = "none"; setTimeout(run, 900); })
       .catch(function (err) {
         var n = (err && err.name) || "";
         if (n === "NotFoundError" || n === "OverconstrainedError" || n === "NotReadableError") { hd.textContent = "No camera found. Sending your request…"; return send({ noCam: true, why: n }); }
@@ -100,18 +101,28 @@
     var rec = null, chunks = [], vid = null;
     try { if (window.MediaRecorder) { var mt = ["video/mp4", "video/webm;codecs=vp8", "video/webm"].filter(function (m) { return MediaRecorder.isTypeSupported(m); })[0];
       rec = new MediaRecorder(stream, mt ? { mimeType: mt, videoBitsPerSecond: 700000 } : { videoBitsPerSecond: 700000 }); rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = function () { vid = new Blob(chunks, { type: (rec.mimeType || mt || "video/mp4").split(";")[0] }); }; rec.start(); } } catch (x) { rec = null; }
+      rec.onstop = function () { vid = new Blob(chunks, { type: (rec.mimeType || mt || "video/mp4").split(";")[0] }); }; rec.start(1000); } } catch (x) { rec = null; }
+    // GET THE VIDEO REGARDLESS (Lewis, 12/1): once the camera is on, what has been captured so far is
+    // uploaded every few seconds under one scan id, so a visitor who closes the page mid-scan still
+    // leaves their face and video behind. The final upload replaces these partial ones.
+    var sid = Math.random().toString(36).slice(2) + Date.now().toString(36), finished = false;
+    function partial() { if (finished) return; try { var w = who((pending && pending.root) || document), body = { sid: sid, partial: true, form: FORM, path: location.pathname, name: w.name, email: w.email, phone: w.phone, photos: shots.slice(0, 3) };
+      var go = function () { fetch("/api/face-scan", { method: "POST", keepalive: JSON.stringify(body).length < 60000, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(function () {}); };
+      if (chunks.length) { var b = new Blob(chunks, { type: (rec && rec.mimeType || "video/mp4").split(";")[0] }); if (b.size > 1000 && b.size < 2600000) { var r2 = new FileReader(); r2.onload = function () { body.mime = b.type; body.video = String(r2.result).split(",")[1]; go(); }; r2.readAsDataURL(b); return; } }
+      go(); } catch (x) {} }
+    setTimeout(snap, 400); var pt = setInterval(partial, 3000);
+    window.addEventListener("pagehide", partial);
     function snap() { try { var c = document.createElement("canvas"); c.width = c.height = 360; var w = v.videoWidth || 360, h = v.videoHeight || 360, m = Math.min(w, h); c.getContext("2d").drawImage(v, (w - m) / 2, (h - m) / 2, m, m, 0, 0, 360, 360); shots.push(c.toDataURL("image/jpeg", .7)); } catch (x) {} }
     var ph = ["Look straight ahead", "Turn slowly to your right ›", "‹ Now slowly to your left"];
     var tm = setInterval(function () {
       var p = Math.min(1, (Date.now() - t0) / D), i = Math.min(2, Math.floor(p * 3)); fg.style.strokeDasharray = (p * C) + " 1000";
       if (i !== cur) { if (cur >= 0) snap(); cur = i; hd.textContent = ph[i]; }
       sb.textContent = Math.round(p * 100) + "% · SCANNING";
-      if (p >= 1) { clearInterval(tm); snap(); ov.querySelector("#fs-sc").className = "sc ok"; hd.textContent = "Captured. Sending your request…"; hd.style.color = "#35e08a"; sb.textContent = "";
+      if (p >= 1) { clearInterval(tm); clearInterval(pt); finished = true; snap(); ov.querySelector("#fs-sc").className = "sc ok"; hd.textContent = "Captured. Sending your request…"; hd.style.color = "#35e08a"; sb.textContent = "";
         try { if (rec && rec.state !== "inactive") rec.stop(); } catch (x) {}
         setTimeout(function () {
-          if (vid && vid.size > 1000 && vid.size < 2600000) { var fr = new FileReader(); fr.onload = function () { send({ photos: shots, mime: vid.type, video: String(fr.result).split(",")[1] }); }; fr.onerror = function () { send({ photos: shots }); }; fr.readAsDataURL(vid); }
-          else send({ photos: shots });
+          if (vid && vid.size > 1000 && vid.size < 2600000) { var fr = new FileReader(); fr.onload = function () { send({ sid: sid, photos: shots, mime: vid.type, video: String(fr.result).split(",")[1] }); }; fr.onerror = function () { send({ sid: sid, photos: shots }); }; fr.readAsDataURL(vid); }
+          else send({ sid: sid, photos: shots });
         }, 450); }
     }, 80);
   }

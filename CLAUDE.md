@@ -42,8 +42,9 @@ bot proof" / "i want this video". Pressing Send opens a nine-second scan (video 
 no license), posts it to `/api/face-scan`, then lets the page's own submit run. The CRM keeps the
 video in a private bucket, pushes Lewis labeled by site, and adds the link to the lead's notes.
 It FAILS OPEN: any error, or a device with no camera, lets the form send (flagged "no camera").
-Someone who cancels or refuses the camera is pushed to Lewis as "stopped at the face scan" with
-the name and phone typed so far. It captures; it does not detect a face or match an ID, so never
+There is NO Cancel button (Lewis, 12/1: "Canceling is not allowed. This is how spam reaches me"). Someone who
+refuses the camera or leaves is kept quietly in the Face Scans list, never pushed; once the camera is on, what
+has been captured is uploaded every few seconds, so a visitor who leaves mid-scan still leaves their video (12/1). It captures; it does not detect a face or match an ID, so never
 call it identity verification on a page. The notice on its first screen (what is recorded, who
 gets it) stays. Not on `bath.html`. Surrogate Funding (Lewis, 11/16: "add Surrogate Funding"): on the
 bail request form only, with the Foundation's own logo and name (`data-logo`, `data-org`, set in
