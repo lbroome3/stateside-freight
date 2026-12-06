@@ -55,6 +55,10 @@ and minors; do not add a face recording there without Lewis saying so for that f
 Myrtle Beach SC." Every page, the structured-data address, the geo tags, the email signature and the
 Gizmo knowledge base say "Myrtle Beach, SC" with no street and no ZIP (changed 10/3 on his
 word). Never put a street address back.
+The one exception is the Surrogate Funding Foundation's office (Lewis, 12/6: "Update the address on google and
+the website"): 1000 Sea Mountain Hwy, Unit 100, North Myrtle Beach, SC 29582, its registered agent's office
+(Steven Batts), in the Surrogate pages' footer and JSON-LD via `scripts/make-surrogate.py`. It must match the
+Foundation's Google Business Profile exactly. Lewis's home address never goes on any page.
 
 **Nothing public names a customer, a rate, a driver or a load id.** `/loads`, `/trucks` and
 `/week` read `GET /api/public-board` (same-origin via the `/api/*` rewrite), which the CRM

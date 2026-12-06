@@ -76,7 +76,10 @@ def ld(slug, title, desc):
         "member": [{"@type": "OrganizationRole", "roleName": r, "member": {"@type": "Person", "name": n}} for n, r in BOARD],
         "areaServed": [{"@type": "AdministrativeArea", "name": "Richland County, South Carolina"},
                        {"@type": "State", "name": "South Carolina"}],
-        "address": {"@type": "PostalAddress", "addressRegion": "SC", "addressCountry": "US"},
+        # Office + registered agent (Steven Batts), per the Articles; Lewis confirmed 12/6 for Google verification.
+        "address": {"@type": "PostalAddress", "streetAddress": "1000 Sea Mountain Hwy, Unit 100",
+                    "addressLocality": "North Myrtle Beach", "addressRegion": "SC", "postalCode": "29582",
+                    "addressCountry": "US"},
         "foundingDate": "2026",
         "sponsor": {"@type": "Organization", "name": "GPT Marketing", "url": "https://gptmarketing.us"},
     }
@@ -114,6 +117,7 @@ def footer():
       <p class="foot-name"><img class="foot-lockup" src="/surrogate-funding/media/lockup-gold.png" alt="Surrogate Funding Foundation" width="260" height="246"></p>
       <p class="motto">Faith. Family. Finances. Order. Loud and right.</p>
       <p class="motto">Call or text <a href="tel:+17064179097" style="color:inherit">706-417-9097</a></p>
+      <p class="motto">Office: <a href="https://maps.google.com/?q=1000+Sea+Mountain+Hwy+Unit+100,+North+Myrtle+Beach,+SC+29582" target="_blank" rel="noopener" style="color:inherit">1000 Sea Mountain Hwy, Unit 100, North Myrtle Beach, SC 29582</a></p>
     </div>
     <nav class="foot-links" aria-label="All pages">
 {fl}
