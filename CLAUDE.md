@@ -113,11 +113,11 @@ would sit on the Amazon Coupons / Today's Deals buttons, a `.btn` or the search 
 **The site speaks as the team, not as Lewis** (Lewis, 11/18: "I'm no longer a one-man show" / "Contact the team" /
 "let them know it's a combination of autonomous agents and humans, actual personnel"). The home page's `#team` block
 (and the long-form page's `#about`) shows the people with their titles (Lewis Broome III, Director of Autonomous Super
-Intelligence Freight Operations; Kaylah Broome, Director of Operations / CFO; Myron Chinn, Director of Business Development · Special Projects) and one card for the
+Intelligence Freight Operations; Kaylah Broome, Director of Operations / CFO; Myron Chinn left 12/10) and one card for the
 agency's own autonomous agents. Copy says "the team" / "our team" / "Contact the team", never "Call Lewis". His name
 stays on his own page (`/lewis-broome`), in the URL, in structured data and on his card in the team block. The
 recorded narration (`data-narr`, `assets/vo*`) is his voice and was left as recorded. The autonomous-agents card and the chat's Assistant use Zeus's face, `assets/team/sm/zeus-ai.jpg` (Lewis, 11/21: "Replace staff photo and Chat photo"). A new team member gets a card
-and a photo under `assets/team/`; publish only a title and a photo, never a personal phone unless Lewis says so for that person (11/18: Myron's cell, 843-469-3431, is on his card as "Call Myron"; Kaylah has no phone).
+and a photo under `assets/team/`; publish only a title and a photo, never a personal phone unless Lewis says so for that person (Kaylah has no phone). Myron Chinn resigned 12/10 (Lewis, via Muse): his card, "Call Myron", his photos and his place in the site chat are gone; never put him back.
 
 The contact line is **706-417-9097**, everywhere: pages, navs, structured data, posts, the CRM's
 signature cards and letters (Lewis, 11/19: "Update that phone number everywhere"; it replaced 803-361-1303,
