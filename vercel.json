@@ -465,6 +465,10 @@
       "destination": "https://broome-crm.vercel.app/landstar-logo.png"
     },
     {
+      "source": "/brand-logos/:path*",
+      "destination": "https://broome-crm.vercel.app/brand-logos/:path*"
+    },
+    {
       "source": "/sw.js",
       "destination": "https://broome-crm.vercel.app/sw.js"
     },
