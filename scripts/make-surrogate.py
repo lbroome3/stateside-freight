@@ -11,7 +11,10 @@ import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "scripts", "surrogate")
-BASE = "https://www.lewisbroome.com/surrogate-funding"
+# The Foundation's own domain (Lewis, 12/12: "change it all the way to surrogate funding"). Pages live at the
+# root of surrogatefunding.org; their files and media stay under /surrogate-funding/ in this repo.
+BASE = "https://surrogatefunding.org"
+ASSETS = BASE + "/surrogate-funding"
 ORG = "Surrogate Funding Foundation"
 # Founding board, as Lewis set it 2026-11-08. No home or mailing address ever goes on the site.
 BOARD = [("Lewis Broome III", "Founder, President"), ("Aloysius Anderson", "Founding Director"),
@@ -66,15 +69,15 @@ LABEL = {p[0]: p[1] for p in PAGES}
 EXTRA_NAV = [("request-help", "Request help"), ("reach-out", "Reach out")]
 
 def url(slug):
-    return BASE + ("/" + slug if slug else "")
+    return BASE + ("/" + slug if slug else "/")
 
 def href(slug):
-    return "/surrogate-funding" + ("/" + slug if slug else "")
+    return "/" + slug
 
 def ld(slug, title, desc):
     org = {
-        "@type": "NGO", "@id": BASE + "#org", "name": ORG, "alternateName": "Surrogate Funding",
-        "url": BASE, "description": PAGES[0][3], "logo": BASE + "/media/icon-512.png",
+        "@type": "NGO", "@id": BASE + "/#org", "name": ORG, "alternateName": "Surrogate Funding",
+        "url": BASE + "/", "description": PAGES[0][3], "logo": ASSETS + "/media/icon-512.png", "email": "info@surrogatefunding.org",
         "founder": {"@type": "Person", "name": "Lewis Broome III", "jobTitle": "Founder and President"},
         "member": [{"@type": "OrganizationRole", "roleName": r, "member": {"@type": "Person", "name": n}} for n, r in BOARD],
         "areaServed": [{"@type": "AdministrativeArea", "name": "Richland County, South Carolina"},
@@ -86,11 +89,11 @@ def ld(slug, title, desc):
         "foundingDate": "2026",
         "sponsor": {"@type": "Organization", "name": "GPT Marketing", "url": "https://gptmarketing.us"},
     }
-    crumbs = [{"@type": "ListItem", "position": 1, "name": "Surrogate Funding", "item": BASE}]
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Surrogate Funding", "item": BASE + "/"}]
     if slug:
         crumbs.append({"@type": "ListItem", "position": 2, "name": LABEL[slug], "item": url(slug)})
     page = {"@type": "WebPage", "@id": url(slug) + "#page", "url": url(slug), "name": title,
-            "description": desc, "isPartOf": {"@id": BASE + "#org"}, "about": {"@id": BASE + "#org"}}
+            "description": desc, "isPartOf": {"@id": BASE + "/#org"}, "about": {"@id": BASE + "/#org"}}
     graph = [org, page, {"@type": "BreadcrumbList", "itemListElement": crumbs}]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1)
 
@@ -149,6 +152,11 @@ def fix_links(html):
          "#mission": "mission", "#programs": "programs", "#serve": "mission", "#road": "road-to-launch"}
     for a, s in m.items():
         html = html.replace(f'href="{a}"', f'href="{href(s)}"')
+    # old page paths (/surrogate-funding, /surrogate-funding/<page>) become root paths; media stays put
+    html = html.replace('href="/surrogate-funding"', 'href="/"')
+    for s in LABEL:
+        if s:
+            html = html.replace(f'href="/surrogate-funding/{s}"', f'href="/{s}"')
     return html
 
 def build(i, page):
@@ -170,9 +178,9 @@ def build(i, page):
         body += '\n<script>\n' + open(os.path.join(SRC, "sf-forms.js"), encoding="utf-8").read() + '</script>'
     # each page gets its own share card when surrogate-funding/og/<slug>.jpg exists; home uses og.jpg
     if slug and os.path.exists(os.path.join(ROOT, "surrogate-funding", "og", slug + ".jpg")):
-        og_img = BASE + "/og/" + slug + ".jpg"
+        og_img = ASSETS + "/og/" + slug + ".jpg"
     else:
-        og_img = BASE + "/og.jpg" if os.path.exists(os.path.join(ROOT, "surrogate-funding", "og.jpg")) else ""
+        og_img = ASSETS + "/og.jpg" if os.path.exists(os.path.join(ROOT, "surrogate-funding", "og.jpg")) else ""
     img_tags = (f'<meta property="og:image" content="{og_img}">\n<meta property="og:image:secure_url" content="{og_img}">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{title}">\n<meta name="twitter:image" content="{og_img}">\n<meta name="twitter:title" content="{title}">\n<meta name="twitter:description" content="{desc}">\n' if og_img else "")
     html = f'''<!doctype html>
 <html lang="en">

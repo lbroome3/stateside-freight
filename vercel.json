@@ -1,6 +1,16 @@
 {
   "rewrites": [
     {
+      "source": "/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "has": [
+        {
+          "type": "host",
+          "value": "surrogatefunding.org"
+        }
+      ],
+      "destination": "/surrogate-funding/:page.html"
+    },
+    {
       "source": "/home-classic",
       "destination": "/home-classic.html"
     },
@@ -781,6 +791,171 @@
   ],
   "redirects": [
     {
+      "source": "/surrogate-funding",
+      "has": [
+        {
+          "type": "host",
+          "value": "surrogatefunding.org"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "surrogatefunding.org"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "surrogatefunding.org"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "has": [
+        {
+          "type": "host",
+          "value": "surrogatefunding.org"
+        }
+      ],
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "surrogatefunding.org"
+        }
+      ],
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/:page",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/:page",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding",
+      "has": [
+        {
+          "type": "host",
+          "value": "lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding/",
+      "has": [
+        {
+          "type": "host",
+          "value": "lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "has": [
+        {
+          "type": "host",
+          "value": "lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/:page",
+      "permanent": true
+    },
+    {
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "lewisbroome.com"
+        }
+      ],
+      "destination": "https://surrogatefunding.org/:page",
+      "permanent": true
+    },
+    {
       "source": "/home",
       "has": [
         {
@@ -1217,19 +1392,19 @@
           "value": "www.trueshipping.us"
         }
       ],
-      "destination": "https://www.lewisbroome.com/surrogate-funding",
-      "permanent": false
+      "destination": "https://surrogatefunding.org/",
+      "permanent": true
     },
     {
-      "source": "/surrogate-funding/:path*",
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
       "has": [
         {
           "type": "host",
           "value": "www.trueshipping.us"
         }
       ],
-      "destination": "https://www.lewisbroome.com/surrogate-funding/:path*",
-      "permanent": false
+      "destination": "https://surrogatefunding.org/:page",
+      "permanent": true
     },
     {
       "source": "/lewis-broome",
