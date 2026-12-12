@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Board Onboarding | Surrogate Funding Foundation</title>
+<meta name="description" content="Onboarding for directors of Surrogate Funding Foundation.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://surrogatefunding.org/board-onboarding">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/surrogate-funding/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/surrogate-funding/media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/surrogate-funding/sf.css">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="referrer" content="no-referrer">
+<style>
+/* Surrogate Funding intake forms (request-help, reach-out). Shares the page's tokens. */
+.form-hero .wrap { padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 72px); display: grid; gap: 18px; max-width: 820px; }
+.form-hero h1 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -.01em; }
+.form-hero p { color: var(--band-soft); font-size: 19px; max-width: 58ch; }
+.crisis { background: var(--band-2); border-top: 1px solid var(--band-rule); border-bottom: 1px solid var(--band-rule); color: var(--band-fg); }
+.crisis .wrap { padding-block: 22px; display: grid; gap: 14px; }
+.crisis-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.crisis a.line { display: grid; gap: 4px; text-decoration: none; border: 1px solid var(--band-brass); border-radius: 3px; padding: 14px 16px; }
+.crisis a.line b { font-family: var(--display); font-size: 28px; line-height: 1; color: var(--band-brass); }
+.crisis a.line span { font-size: 15px; color: var(--band-fg); }
+.crisis small { color: var(--band-soft); font-size: 14px; }
+.intake { padding-block: clamp(48px, 7vw, 96px); }
+.intake .wrap { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+@media (max-width: 860px) { .intake .wrap { grid-template-columns: 1fr; } }
+.intake aside { display: grid; gap: 20px; font-size: 16px; color: var(--ink-soft); }
+.intake aside h2 { font-size: clamp(28px, 3.4vw, 40px); color: var(--ink); }
+.intake aside ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.intake aside .note { border-left: 2px solid var(--brass); padding-left: 14px; }
+.sf-form { border: 1px solid var(--rule); background: var(--paper-2); padding: clamp(22px, 3.5vw, 40px); border-radius: 3px; display: grid; gap: 22px; }
+.sf-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 16px; }
+.sf-form legend { font-family: var(--display); font-size: 24px; padding: 0; margin-bottom: 8px; color: var(--ink); }
+.row2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+.f { display: grid; gap: 6px; }
+.f > span { font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
+.f > span i { font-style: normal; font-weight: 400; color: var(--ink-soft); }
+.f input, .f select, .f textarea { font: inherit; font-size: 17px; padding: 12px 13px; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); color: var(--ink); width: 100%; }
+.f textarea { min-height: 120px; resize: vertical; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--ink); }
+.f.bad input, .f.bad select, .f.bad textarea { border-color: #a4362a; }
+.err { font-size: 13.5px; color: #a4362a; min-height: 0; }
+.err:empty { display: none; }
+.check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 15.5px; color: var(--ink); }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brass); }
+.check.bad { color: #a4362a; }
+.hp { position: absolute; left: -9999px; top: -9999px; height: 0; width: 0; overflow: hidden; }
+.sf-form .give-btn { width: 100%; }
+.sf-form .give-btn[disabled] { opacity: .6; cursor: wait; }
+.form-note { font-size: 13.5px; color: var(--ink-soft); }
+.sent { border: 1px solid var(--brass); background: var(--paper-2); padding: clamp(24px, 4vw, 44px); border-radius: 3px; display: grid; gap: 14px; }
+.sent h2 { font-size: clamp(28px, 3.6vw, 44px); }
+.sent p { color: var(--ink-soft); font-size: 17px; }
+.fail { font-size: 15px; color: #a4362a; }
+.top .back { font-size: 14px; color: var(--band-soft); text-decoration: none; }
+.top .back:hover { color: var(--band-fg); }
+</style>
+</head>
+<body>
+<!-- GENERATED by scripts/make-surrogate.py from scripts/surrogate/. Do not hand-edit. -->
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/"><img class="mark-emblem" src="/surrogate-funding/media/emblem.png" alt="" width="40" height="40"><b>Surrogate Funding</b><span>South Carolina</span></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="/mission">Mission</a>
+      <a href="/our-story">Our story</a>
+      <a href="/programs">Programs</a>
+      <a href="/bail-fund">Bail fund</a>
+      <a href="/serve">Serve</a>
+      <a href="/shop">Shop</a>
+      <a href="/faq">Questions</a>
+      <a href="/request-help">Request help</a>
+      <a href="/reach-out" aria-current="page">Reach out</a>
+    </nav>
+    <div class="top-r">
+      <span class="status">501(c)(3) pending</span>
+      <a class="btn btn-solid btn-sm" href="/give">Donate</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- Surrogate Funding · Board onboarding (Lewis, 12/12). Private link for new directors; noindex, not in the sitemap. -->
+<section class="band form-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="label">Founding board</p>
+    <h1 id="page-title">Welcome to the table.</h1>
+    <p>You're joining the founding board of Surrogate Funding Foundation as a Director. Every seat carries equal weight. This takes about three minutes: your information, your acceptance, and a short face scan so we know it's really you.</p>
+  </div>
+</section>
+
+<section class="intake" aria-labelledby="form-title">
+  <div class="wrap">
+    <aside>
+      <h2 id="form-title">What you're agreeing to</h2>
+      <ul>
+        <li>A two-year term on the board, serving without pay. Reasonable expenses the board approves are reimbursed.</li>
+        <li>Four board meetings a year. Phone or video works.</li>
+        <li>The conflict-of-interest pledge: you tell the board about any business or family tie to a deal, and you step out of that vote. Every director renews it each year.</li>
+        <li>Our bylaws, which came attached to your welcome email.</li>
+      </ul>
+      <p class="note">When you press Accept, a nine-second face scan opens: a short video and three photos, sent privately to the Foundation's president with your form. It is kept only for our board records. No Social Security numbers, please.</p>
+    </aside>
+
+    <form class="sf-form" data-kind="board" data-turnstile-sitekey="" novalidate aria-label="Board onboarding">
+      <fieldset>
+        <legend>Your information</legend>
+        <label class="f"><span>Full legal name</span><input name="legal_name" autocomplete="name" required maxlength="120"><small class="err"></small></label>
+        <div class="row2">
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="160"><small class="err"></small></label>
+          <label class="f"><span>Best phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(843) 555-0100"><small class="err"></small></label>
+        </div>
+        <label class="f"><span>Mailing address</span><textarea name="mailing_address" required maxlength="300" rows="3" placeholder="Street, city, state, ZIP"></textarea><small class="err"></small></label>
+        <label class="f"><span>Anything we should know <i>(optional)</i></span><textarea name="notes" maxlength="1500" rows="3" placeholder="Skills, causes you care about, people you'd bring to the table."></textarea><small class="err"></small></label>
+        <label class="check"><input type="checkbox" name="accept" value="true"><span>I accept my seat as a Director on the board of Surrogate Funding Foundation.<small class="err"></small></span></label>
+        <label class="check"><input type="checkbox" name="coi" value="true"><span>I agree to the conflict-of-interest pledge above.<small class="err"></small></span></label>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+      <div id="turnstile"></div>
+      <button type="submit" class="give-btn">Accept and start face scan</button>
+      <p class="fail" role="alert"></p>
+      <p class="form-note">Questions? Call or text 706-417-9097, or email info@surrogatefunding.org.</p>
+    </form>
+
+    <div class="sent" id="sent" hidden aria-live="polite">
+      <p class="label">Welcome aboard</p>
+      <h2>You're on the board.</h2>
+      <p>Thank you for standing in the gap with us. Lewis has your information and will send the meeting notice for our next board meeting.</p>
+      <p><a href="/">Back to Surrogate Funding</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+// Surrogate Funding intake: posts a form to /api/sf-intake with the bot trap, the fill timer and
+// (when a site key is set) Cloudflare Turnstile. Same answer either way; errors shown per field.
+(function () {
+  var form = document.querySelector("form.sf-form");
+  if (!form) return;
+  var t0 = Date.now();
+  var siteKey = form.getAttribute("data-turnstile-sitekey") || "";
+  var tsToken = "";
+  if (siteKey) {
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=sfTurnstileReady";
+    s.async = true; s.defer = true;
+    window.sfTurnstileReady = function () {
+      window.turnstile.render("#turnstile", { sitekey: siteKey, callback: function (t) { tsToken = t; }, "expired-callback": function () { tsToken = ""; } });
+    };
+    document.head.appendChild(s);
+  }
+  function setErr(name, msg) {
+    var el = form.querySelector('[name="' + name + '"]');
+    var wrap = el ? el.closest(".f, .check") : null;
+    if (wrap) { wrap.classList.toggle("bad", !!msg); var e = wrap.querySelector(".err"); if (e) e.textContent = msg || ""; }
+  }
+  function clearErrs() { form.querySelectorAll(".bad").forEach(function (w) { w.classList.remove("bad"); }); form.querySelectorAll(".err").forEach(function (e) { e.textContent = ""; }); }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    clearErrs();
+    var btn = form.querySelector('button[type="submit"]');
+    var fail = form.querySelector(".fail");
+    if (fail) fail.textContent = "";
+    var body = { kind: form.getAttribute("data-kind"), fill_ms: Date.now() - t0, turnstile_token: tsToken };
+    new FormData(form).forEach(function (v, k) { body[k] = v; });
+    form.querySelectorAll('input[type="checkbox"]').forEach(function (c) { body[c.name] = c.checked; });
+    if (siteKey && !tsToken) { if (fail) fail.textContent = "Please finish the \"I'm human\" check first."; return; }
+    btn.disabled = true;
+    fetch("/api/sf-intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }).then(function (d) { d.status = r.status; return d; }); })
+      .then(function (d) {
+        if (d.ok) {
+          var sent = document.getElementById("sent");
+          form.hidden = true; sent.hidden = false;
+          sent.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        var errs = d.errors || {};
+        var first = null;
+        Object.keys(errs).forEach(function (k) { setErr(k, errs[k]); if (!first) first = form.querySelector('[name="' + k + '"]'); });
+        if (errs.turnstile && fail) fail.textContent = errs.turnstile;
+        if (!Object.keys(errs).length && fail) fail.textContent = "We couldn't save that just now. Please try again in a minute, or call or text 706-417-9097.";
+        if (first && first.focus) first.focus();
+        if (window.turnstile && siteKey) { window.turnstile.reset(); tsToken = ""; }
+      })
+      .catch(function () { if (fail) fail.textContent = "We couldn't reach our server. Please try again, or call or text 706-417-9097."; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-name"><img class="foot-lockup" src="/surrogate-funding/media/lockup-gold.png" alt="Surrogate Funding Foundation" width="260" height="246"></p>
+      <p class="motto">Faith. Family. Finances. Order. Loud and right.</p>
+      <p class="motto">Call or text <a href="tel:+17064179097" style="color:inherit">706-417-9097</a> · Email <a href="mailto:info@surrogatefunding.org" style="color:inherit">info@surrogatefunding.org</a></p>
+      <p class="motto">Office: <a href="https://maps.google.com/?q=1000+Sea+Mountain+Hwy+Unit+100,+North+Myrtle+Beach,+SC+29582" target="_blank" rel="noopener" style="color:inherit">1000 Sea Mountain Hwy, Unit 100, North Myrtle Beach, SC 29582</a></p>
+    </div>
+    <nav class="foot-links" aria-label="All pages">
+        <a href="/">Home</a>
+        <a href="/mission">Mission</a>
+        <a href="/our-story">Our story</a>
+        <a href="/programs">Programs</a>
+        <a href="/bail-fund">Bail fund</a>
+        <a href="/serve">Serve</a>
+        <a href="/shop">Shop</a>
+        <a href="/faq">Questions</a>
+        <a href="/road-to-launch">Road to launch</a>
+        <a href="/give">Give</a>
+        <a href="/request-help">Request help</a>
+        <a href="/reach-out">Reach out</a>
+    </nav>
+    <div class="foot-bottom">
+      <span>Surrogate Funding Foundation · A South Carolina nonprofit corporation in formation · 501(c)(3) status pending</span>
+      <a class="sponsor" href="https://gptmarketing.us" target="_blank" rel="noopener">Sponsored by <b>GPT Marketing</b></a>
+      <span>Richland County &amp; the Midlands · © 2026 Surrogate Funding Foundation</span>
+    </div>
+  </div>
+</footer>
+<!-- Visitor alerts + live chat: the GPT Marketing embed, site key "surrogate" so these visitors and
+     chats ring Lewis as Surrogate Funding, never mixed with the freight site (Lewis, 11/5). -->
+<script src="https://gptmarketing.us/w/gm.js" data-site="surrogate" defer></script>
+<script src="/surrogate-funding/sf.js" defer></script>
+<script src="/surrogate-funding/sf-3d.js" defer></script>
+<script src="/facescan.js" data-form="Board onboarding" data-logo="/surrogate-funding/media/icon-512.png" data-org="Surrogate Funding Foundation" defer></script>
+<script src="/share.js" defer></script>
+</body>
+</html>

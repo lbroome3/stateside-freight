@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "source": "/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out|board-onboarding)",
       "has": [
         {
           "type": "host",
@@ -824,7 +824,7 @@
       "permanent": true
     },
     {
-      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out|board-onboarding)",
       "has": [
         {
           "type": "host",
@@ -835,7 +835,7 @@
       "permanent": true
     },
     {
-      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out).html",
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out|board-onboarding).html",
       "has": [
         {
           "type": "host",
@@ -879,7 +879,7 @@
       "permanent": true
     },
     {
-      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out|board-onboarding)",
       "has": [
         {
           "type": "host",
@@ -890,7 +890,7 @@
       "permanent": true
     },
     {
-      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out).html",
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out|board-onboarding).html",
       "has": [
         {
           "type": "host",
@@ -934,7 +934,7 @@
       "permanent": true
     },
     {
-      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out|board-onboarding)",
       "has": [
         {
           "type": "host",
@@ -945,7 +945,7 @@
       "permanent": true
     },
     {
-      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out).html",
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out|board-onboarding).html",
       "has": [
         {
           "type": "host",
@@ -1396,7 +1396,7 @@
       "permanent": true
     },
     {
-      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out)",
+      "source": "/surrogate-funding/:page(mission|our-story|programs|bail-fund|serve|give|shop|faq|road-to-launch|request-help|reach-out|board-onboarding)",
       "has": [
         {
           "type": "host",
