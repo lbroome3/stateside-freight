@@ -20,7 +20,7 @@
     { id: 2, name: "Varsity", note: "Arched collegiate SURROGATE, I Stand In. on the back" },
     { id: 3, name: "Elements", note: "Nine values as periodic-table tiles" },
     { id: 4, name: "Sunrise", note: "Vertical SURROGATE, sunrise and crossroads on the back" },
-    { id: 5, name: "Definition", note: "sur·ro·gate: one who stands in for another" }
+    { id: 5, name: "Definition", note: "sur\u00b7ro\u00b7gate: one who stands in for another" }
   ];
 
   function ink(c) { // accent, body text
@@ -67,12 +67,13 @@
   var ANTON = 'font-family="Anton, Impact, sans-serif"', SANS = 'font-family="Instrument Sans, Arial, sans-serif" font-weight="600"',
       BOD = 'font-family="Bodoni Moda, Georgia, serif"', VAR = 'font-family="Graduate, Georgia, serif"';
 
-  function tee(u, c, design, back) {
-    var k = ink(c), a = k.a, b = k.b, out = boxTee(u, back);
-    out += back
+  function tee(u, c, design, back, print) {
+    var k = ink(c), a = k.a, b = k.b, out = print ? "" : boxTee(u, back);
+    if (!print) out += back
       ? '<path d="M511,202 C552,222 648,222 689,202" stroke="' + c.rib + '" stroke-width="14" fill="none"/>'
       : '<path d="M511,202 C552,262 648,262 689,202" stroke="' + c.rib + '" stroke-width="20" fill="none"/>';
     var i, y, x, s = "";
+
     if (design === 1 && !back) {
       s = img(EMB, 676, 318, 60) + T(706, 420, 40, a, "I STAND IN.", ANTON + ' text-anchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs"');
     } else if (design === 1) {
@@ -83,7 +84,7 @@
       }
       s += '<rect x="430" y="1028" width="0" height="0"/>';
     } else if (design === 2 && !back) {
-      s = '<path d="M511,208 C552,268 648,268 689,208" stroke="' + a + '" stroke-width="5" fill="none"/>' +
+      s = (print ? '' : '<path d="M511,208 C552,268 648,268 689,208" stroke="' + a + '" stroke-width="5" fill="none"/>') +
         '<path id="' + u + 'arc" d="M370,480 Q600,300 830,480" fill="none"/>' +
         '<text ' + VAR + ' font-size="60" fill="' + a + '" stroke="' + (c.dark ? CREAM : NAVY) + '" stroke-width="5" paint-order="stroke" letter-spacing="1"><textPath href="#' + u + 'arc" startOffset="50%" text-anchor="middle">SURROGATE</textPath></text>' +
         img(EMB, 535, 455, 130) +
@@ -125,8 +126,8 @@
         s += '<text ' + ANTON + ' font-size="34" x="' + (left ? 580 : 620) + '" y="' + y + '" text-anchor="' + (left ? "end" : "start") + '" fill="' + b + '"><tspan fill="' + a + '">' + VALUES[i][0] + '</tspan>' + VALUES[i].slice(1).toUpperCase() + '</text>';
       }
     } else if (design === 5 && !back) {
-      s = '<g ' + BOD + '>' + T(410, 390, 82, a, "sur·ro·gate", 'font-style="italic" font-weight="700"') +
-        T(414, 436, 24, b, "/ˈsər·ə·ɡət/  noun", 'font-style="italic"') + '<rect x="414" y="460" width="372" height="2" fill="' + a + '"/>' +
+      s = '<g ' + BOD + '>' + T(410, 390, 82, a, "sur\u00b7ro\u00b7gate", 'font-style="italic" font-weight="700"') +
+        T(414, 436, 24, b, "/\u02c8s\u0259r\u00b7\u0259\u00b7\u0261\u0259t/  noun", 'font-style="italic"') + '<rect x="414" y="460" width="372" height="2" fill="' + a + '"/>' +
         T(414, 506, 30, b, "One who stands in") + T(414, 546, 30, b, "for another.") + '</g>' +
         T(414, 600, 20, a, "SEE ALSO: YOU.", SANS + ' letter-spacing="3"');
     } else if (design === 5) {
@@ -219,9 +220,9 @@
     else if (o.item === "shorts") body = shorts(u, c);
     else if (o.item === "cap") body = cap(u, c);
     else if (o.item === "umbrella") body = umbrella(u, c);
-    else body = tee(u, c, Number(o.design) || 1, o.side === "back");
+    else body = tee(u, c, Number(o.design) || 1, o.side === "back", !!o.print);
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-label="' + (o.label || "Surrogate Funding merch") + '">' + defs(u, c) +
-      (o.bare ? "" : '<rect width="1200" height="1200" fill="url(#' + u + 'bg)"/><ellipse cx="600" cy="1085" rx="380" ry="42" fill="url(#' + u + 'fl)"/>') + body + '</svg>';
+      (o.bare || o.print ? "" : '<rect width="1200" height="1200" fill="url(#' + u + 'bg)"/><ellipse cx="600" cy="1085" rx="380" ry="42" fill="url(#' + u + 'fl)"/>') + body + '</svg>';
   }
   var api = { svg: svg, COLORS: COLORS, DESIGNS: DESIGNS, VALUES: VALUES };
   if (typeof module !== "undefined") module.exports = api; else root.SFArt = api;
