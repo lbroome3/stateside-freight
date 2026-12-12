@@ -177,5 +177,8 @@
   var ha = document.getElementById("hero-art");
   if (ha) ha.innerHTML = A.svg({ item: "tee", design: 1, color: "black", side: "back", bare: true, uid: "hero", label: "The SURROGATE Stand-In Tee, back" });
 
+  var gv = document.getElementById("ggVid"), gb = document.getElementById("ggSound");
+  if (gv && gb) gb.addEventListener("click", function () { gv.muted = false; gv.currentTime = 0; gv.controls = true; var pr = gv.play(); if (pr && pr.catch) pr.catch(function () {}); gb.hidden = true; try { window.gmTrack && window.gmTrack("video_sound", "gift-gear"); } catch (e) {} });
+
   if (/[?&]thanks=1/.test(location.search)) document.getElementById("shop-thanks").hidden = false;
 })();
