@@ -44,6 +44,9 @@ PAGES = [
     ("give", "Give", "Make a Founding Gift | Surrogate Funding Foundation",
      "Give to Surrogate Funding Foundation and see exactly what your gift does. Secure checkout by Square. 501(c)(3) status pending.",
      ["ph-give", "donate"]),
+    ("shop", "Shop", "Shop Thank-You Gear: SURROGATE Tees, Polos, Shorts and Caps | Surrogate Funding Foundation",
+     "Thank-you gear for gifts to Surrogate Funding Foundation: the SURROGATE Stand-In Tee in five designs and seven colors, the Corner Polo, Crossroads Shorts, Corner Cap and the Founders Kit. Secure checkout by Square. 501(c)(3) status pending.",
+     ["ph-shop", "shop"]),
     ("faq", "Questions", "Questions and Answers | Surrogate Funding Foundation",
      "Does bail help cost anything? Who is eligible? How does a young man join the Crossroads circle? Are gifts tax-deductible? Straight answers from Surrogate Funding Foundation.",
      ["ph-faq", "faq"]),
@@ -58,7 +61,7 @@ PAGES = [
      ["reach-out"]),
 ]
 FORMS = {"request-help", "reach-out"}  # carry sf-forms.css/js inline; no engage.js on purpose
-NAV = ["mission", "our-story", "programs", "bail-fund", "serve", "faq"]
+NAV = ["mission", "our-story", "programs", "bail-fund", "serve", "shop", "faq"]
 LABEL = {p[0]: p[1] for p in PAGES}
 EXTRA_NAV = [("request-help", "Request help"), ("reach-out", "Reach out")]
 
@@ -152,6 +155,10 @@ def build(i, page):
     slug, label, title, desc, parts = page
     body = "\n".join(frag(p) for p in parts)
     body = fix_links(body)
+    if slug == "shop":
+        # The merch shop (Lewis, 12/12): live SVG mockups that change color on tap, a cart with each
+        # item's picture, checkout through the CRM's /api/sf-order (prices are set there).
+        body += '\n<script src="/surrogate-funding/merch-art.js"></script>\n<script>\n' + open(os.path.join(SRC, "shop-script.js"), encoding="utf-8").read() + '</script>'
     if slug == "give":
         body += '\n<script>\n' + open(os.path.join(SRC, "donate-script.js"), encoding="utf-8").read() + '</script>'
     extra_head = ""

@@ -41,6 +41,10 @@
       "destination": "/surrogate-funding/give.html"
     },
     {
+      "source": "/surrogate-funding/shop",
+      "destination": "/surrogate-funding/shop.html"
+    },
+    {
       "source": "/surrogate-funding/faq",
       "destination": "/surrogate-funding/faq.html"
     },
