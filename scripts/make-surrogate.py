@@ -19,7 +19,8 @@ ORG = "Surrogate Funding Foundation"
 # Founding board, as Lewis set it 2026-11-08. No home or mailing address ever goes on the site.
 BOARD = [("Lewis Broome III", "Founder, President"), ("Aloysius Anderson", "Founding Director"),
          ("Steven Batts", "Director, Treasurer"), ("Master Tracy Goodwin", "Director"),
-         ("Dr. Demarius Gaither", "Director"), ("Kaylah Dodd", "Director, Secretary")]
+         ("Dr. Demarius Gaither", "Director"), ("Kaylah Dodd", "Director, Secretary"),
+         ("James Wilson", "Director")]
 
 def frag(name):
     return open(os.path.join(SRC, name + ".html"), encoding="utf-8").read()
