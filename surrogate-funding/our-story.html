@@ -240,13 +240,13 @@
         <p>Seven people who give their time without pay. Every seat carries equal weight, and every board member steps out of any vote that touches their own family or business.</p>
       </div>
       <div class="board">
-        <article class="member lead"><img class="mono photo" src="/surrogate-funding/media/lewis-broome.jpg" alt="Lewis Broome III" width="58" height="58" loading="lazy"><div><h3>Lewis Broome III</h3><p class="role">Founder &middot; President</p></div></article>
-        <article class="member"><img class="mono photo" src="/surrogate-funding/media/aloysius-anderson.jpg" alt="Aloysius Anderson" width="58" height="58" loading="lazy"><div><h3>Aloysius Anderson</h3><p class="role">Founding Director</p></div></article>
-        <article class="member"><img class="mono photo" src="/surrogate-funding/media/steven-batts.jpg" alt="Steven Batts" width="58" height="58" loading="lazy"><div><h3>Steven Batts</h3><p class="role">Director &middot; Treasurer</p></div></article>
-        <article class="member"><img class="mono photo" src="/surrogate-funding/media/tracy-goodwin.jpg" alt="Master Tracy Goodwin" width="58" height="58" loading="lazy"><div><h3>Master Tracy Goodwin</h3><p class="role">Director</p></div></article>
-        <article class="member"><img class="mono photo" src="/surrogate-funding/media/demarius-gaither.jpg" alt="Dr. Demarius Gaither" width="58" height="58" loading="lazy"><div><h3>Dr. Demarius Gaither</h3><p class="role">Director</p></div></article>
-        <article class="member"><img class="mono photo" src="/surrogate-funding/media/kaylah-dodd.jpg" alt="Kaylah Dodd" width="58" height="58" loading="lazy"><div><h3>Kaylah Dodd</h3><p class="role">Director &middot; Secretary</p></div></article>
-        <article class="member"><img class="mono photo" src="/surrogate-funding/media/james-wilson.jpg" alt="James Wilson" width="58" height="58" loading="lazy"><div><h3>James Wilson</h3><p class="role">Director</p></div></article>
+        <article class="member lead"><button type="button" class="photo-btn" data-full="/surrogate-funding/media/lewis-broome-large.jpg" data-name="Lewis Broome III" aria-label="View a larger photo of Lewis Broome III"><img class="mono photo" src="/surrogate-funding/media/lewis-broome.jpg" alt="Lewis Broome III" width="58" height="58" loading="lazy"></button><div><h3>Lewis Broome III</h3><p class="role">Founder &middot; President</p></div></article>
+        <article class="member"><button type="button" class="photo-btn" data-full="/surrogate-funding/media/aloysius-anderson-large.jpg" data-name="Aloysius Anderson" aria-label="View a larger photo of Aloysius Anderson"><img class="mono photo" src="/surrogate-funding/media/aloysius-anderson.jpg" alt="Aloysius Anderson" width="58" height="58" loading="lazy"></button><div><h3>Aloysius Anderson</h3><p class="role">Founding Director</p></div></article>
+        <article class="member"><button type="button" class="photo-btn" data-full="/surrogate-funding/media/steven-batts-large.jpg" data-name="Steven Batts" aria-label="View a larger photo of Steven Batts"><img class="mono photo" src="/surrogate-funding/media/steven-batts.jpg" alt="Steven Batts" width="58" height="58" loading="lazy"></button><div><h3>Steven Batts</h3><p class="role">Director &middot; Treasurer</p></div></article>
+        <article class="member"><button type="button" class="photo-btn" data-full="/surrogate-funding/media/tracy-goodwin-large.jpg" data-name="Master Tracy Goodwin" aria-label="View a larger photo of Master Tracy Goodwin"><img class="mono photo" src="/surrogate-funding/media/tracy-goodwin.jpg" alt="Master Tracy Goodwin" width="58" height="58" loading="lazy"></button><div><h3>Master Tracy Goodwin</h3><p class="role">Director</p></div></article>
+        <article class="member"><button type="button" class="photo-btn" data-full="/surrogate-funding/media/demarius-gaither-large.jpg" data-name="Dr. Demarius Gaither" aria-label="View a larger photo of Dr. Demarius Gaither"><img class="mono photo" src="/surrogate-funding/media/demarius-gaither.jpg" alt="Dr. Demarius Gaither" width="58" height="58" loading="lazy"></button><div><h3>Dr. Demarius Gaither</h3><p class="role">Director</p></div></article>
+        <article class="member"><button type="button" class="photo-btn" data-full="/surrogate-funding/media/kaylah-dodd-large.jpg" data-name="Kaylah Dodd" aria-label="View a larger photo of Kaylah Dodd"><img class="mono photo" src="/surrogate-funding/media/kaylah-dodd.jpg" alt="Kaylah Dodd" width="58" height="58" loading="lazy"></button><div><h3>Kaylah Dodd</h3><p class="role">Director &middot; Secretary</p></div></article>
+        <article class="member"><button type="button" class="photo-btn" data-full="/surrogate-funding/media/james-wilson-large.jpg" data-name="James Wilson" aria-label="View a larger photo of James Wilson"><img class="mono photo" src="/surrogate-funding/media/james-wilson.jpg" alt="James Wilson" width="58" height="58" loading="lazy"></button><div><h3>James Wilson</h3><p class="role">Director</p></div></article>
       </div>
       <p class="board-note">Two officers approve every payment over $500. Want to serve with us? <a href="/serve">See ways to serve</a>.</p>
     </div>
@@ -275,6 +275,16 @@
     <a class="btn btn-solid" href="/give" style="color:var(--band)">Make a founding gift</a>
   </div>
 </main>
+<dialog id="photo-dlg" class="photo-dlg" aria-label="Board member photo">
+  <form method="dialog"><button class="photo-close" aria-label="Close">&times;</button></form>
+  <img alt=""><p class="photo-cap"></p>
+</dialog>
+<script>
+(function(){var d=document.getElementById("photo-dlg");if(!d||!d.showModal)return;var im=d.querySelector("img"),cap=d.querySelector(".photo-cap");
+document.querySelectorAll(".photo-btn").forEach(function(b){b.addEventListener("click",function(){im.src=b.getAttribute("data-full");im.alt=b.getAttribute("data-name");cap.textContent=b.getAttribute("data-name");d.showModal();});});
+d.addEventListener("click",function(e){if(e.target===d)d.close();});})();
+</script>
+
 
 <footer class="band">
   <div class="wrap">
