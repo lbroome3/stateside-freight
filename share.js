@@ -237,7 +237,18 @@
   var sfSite = /(^|\.)surrogatefunding\.org$/i.test(location.hostname) || /^\/surrogate-funding/i.test(location.pathname);
   var mine = sfSite ? [] : document.querySelectorAll('a[href*="100063503293306"]');
   if (sfSite) {
-    // nothing
+    // The Foundation's own LinkedIn page takes the blue button's place (Lewis, 12/13).
+    var li = document.createElement("a");
+    li.className = "fbbtn"; li.style.background = "#0a66c2"; li.style.borderColor = "#0a66c2";
+    li.href = "https://www.linkedin.com/company/surrogate-funding"; li.target = "_blank"; li.rel = "noopener noreferrer";
+    li.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 9.4H3.6V20.5h3.3V9.4zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.5 14c0-3.3-1.8-4.9-4.2-4.9-1.9 0-2.8 1.1-3.2 1.8V9.4H9.8v11.1h3.3v-5.5c0-1.4.3-2.8 2-2.8s1.7 1.6 1.7 2.9v5.4h3.3V14z"/></svg> Follow us on LinkedIn';
+    var lfeet = document.querySelectorAll("footer");
+    var lfoot = lfeet.length ? lfeet[lfeet.length - 1] : null;
+    var lwrap = document.createElement("div");
+    lwrap.className = "fbwrap";
+    if (lfoot) lwrap.style.padding = "12px 0 0";
+    lwrap.appendChild(li);
+    (lfoot || document.body).appendChild(lwrap);
   } else if (mine.length) {
     for (var i = 0; i < mine.length; i++) {
       var a = mine[i];
