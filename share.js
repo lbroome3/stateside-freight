@@ -232,8 +232,13 @@
   document.head.appendChild(fcss);
   var icon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1V8H8v3.2h2.6V22H14V11.2h2.7l.4-3.2H14z"/></svg> ';
   var label = es ? "Síguenos en Facebook" : "Follow us on Facebook";
-  var mine = document.querySelectorAll('a[href*="100063503293306"]');
-  if (mine.length) {
+  // Not on Surrogate Funding: that Facebook page is the freight agency's, and the
+  // TrueShipping pill is freight too (surrogatefunding.org's "/" matched the freight home rule).
+  var sfSite = /(^|\.)surrogatefunding\.org$/i.test(location.hostname) || /^\/surrogate-funding/i.test(location.pathname);
+  var mine = sfSite ? [] : document.querySelectorAll('a[href*="100063503293306"]');
+  if (sfSite) {
+    // nothing
+  } else if (mine.length) {
     for (var i = 0; i < mine.length; i++) {
       var a = mine[i];
       if (/\bfb-link\b/.test(a.className) || /\bfbbtn\b/.test(a.className)) continue;
@@ -256,7 +261,7 @@
   // TRUESHIPPING.US, on the freight pages (Lewis, 11/17: "i want to start pushing
   // Trueshipping.us"). The agency's own address, which forwards to Request a Truck, drawn as a
   // gold pill beside the Facebook button. Not on the store, the bath page or Surrogate Funding.
-  if (/^\/(index|home|home-classic|truckload|quote|fireworks-import|customs-bond|cross-border|BCOonboarding|2seats|loads|trucks|week|bco-dispatch|videos)?(\.html)?\/?$/i.test(location.pathname)) {
+  if (!sfSite && /^\/(index|home|home-classic|truckload|quote|fireworks-import|customs-bond|cross-border|BCOonboarding|2seats|loads|trucks|week|bco-dispatch|videos)?(\.html)?\/?$/i.test(location.pathname)) {
     var fbs = document.querySelectorAll(".fbbtn,.fb-link");
     var at = fbs.length ? fbs[fbs.length - 1] : null;
     if (at && at.parentNode) {
