@@ -79,7 +79,7 @@ def ld(slug, title, desc):
     org = {
         "@type": "NGO", "@id": BASE + "/#org", "name": ORG, "alternateName": "Surrogate Funding",
         "url": BASE + "/", "description": PAGES[0][3], "logo": ASSETS + "/media/icon-512.png", "email": "info@surrogatefunding.org", "telephone": "+1-706-417-9097",
-        "sameAs": ["https://www.youtube.com/watch?v=KsGY3crYPqk"],
+        "sameAs": ["https://www.linkedin.com/company/surrogate-funding", "https://www.youtube.com/watch?v=KsGY3crYPqk"],
         "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "telephone": "+1-706-417-9097", "email": "info@surrogatefunding.org", "areaServed": "US-SC", "availableLanguage": "en"},
         "founder": {"@type": "Person", "name": "Lewis Broome III", "jobTitle": "Founder and President"},
         "member": [{"@type": "OrganizationRole", "roleName": r, "member": {"@type": "Person", "name": n}} for n, r in BOARD],
@@ -128,6 +128,7 @@ def footer():
       <p class="motto">Faith. Family. Finances. Order. Loud and right.</p>
       <p class="motto">Call or text <a href="tel:+17064179097" style="color:inherit">706-417-9097</a> · Email <a href="mailto:info@surrogatefunding.org" style="color:inherit">info@surrogatefunding.org</a></p>
       <p class="motto">Office: <a href="https://maps.google.com/?q=1000+Sea+Mountain+Hwy+Unit+100,+North+Myrtle+Beach,+SC+29582" target="_blank" rel="noopener" style="color:inherit">1000 Sea Mountain Hwy, Unit 100, North Myrtle Beach, SC 29582</a></p>
+      <p class="motto"><a href="https://www.linkedin.com/company/surrogate-funding" target="_blank" rel="noopener" aria-label="Follow Surrogate Funding Foundation on LinkedIn" style="display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid #c9a227;border-radius:999px;color:inherit;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#c9a227"/><path fill="#122047" d="M7.1 9.6h-2.6V19h2.6V9.6zM5.8 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm13.7 8.6c0-2.5-1.3-4.2-3.7-4.2-1.2 0-2 .6-2.4 1.3V9.6h-2.5V19h2.6v-4.9c0-1.3.5-2.3 1.8-2.3s1.6 1.1 1.6 2.3V19h2.6v-5.4z"/></svg>Follow us on LinkedIn</a></p>
     </div>
     <nav class="foot-links" aria-label="All pages">
 {fl}
