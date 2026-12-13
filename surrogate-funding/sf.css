@@ -575,6 +575,7 @@ footer .wrap { padding-block: 56px 48px; display: grid; gap: 28px; }
 .member h3 { font-size: 24px; line-height: 1.15; }
 .member .role { margin-top: 6px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--brass, #a8843f); font-weight: 600; }
 .mono { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--band); color: var(--band-brass); border: 1px solid var(--band-brass); font-family: var(--display); font-style: italic; font-size: 21px; letter-spacing: .02em; }
+.mono.photo { object-fit: cover; padding: 0; background: var(--paper-2); }
 .member.lead { background: var(--band); }
 .member.lead h3 { color: var(--band-fg); }
 .member.lead .role { color: var(--band-brass); }
