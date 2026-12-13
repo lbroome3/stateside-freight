@@ -586,6 +586,9 @@ footer .wrap { padding-block: 56px 48px; display: grid; gap: 28px; }
 .member:has(.bio) { align-items: flex-start; }
 .member .bio { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
 .member.lead .bio { color: var(--band-fg); opacity: .85; }
+.member .li { margin-top: 8px; font-size: 13px; letter-spacing: .04em; }
+.member .li a { color: var(--brass, #a8843f); text-decoration: underline; text-underline-offset: 3px; }
+.member.lead .li a { color: var(--band-brass); }
 .member.lead { background: var(--band); }
 .member.lead h3 { color: var(--band-fg); }
 .member.lead .role { color: var(--band-brass); }
