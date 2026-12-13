@@ -54,6 +54,12 @@
 .check.bad { color: #a4362a; }
 .hp { position: absolute; left: -9999px; top: -9999px; height: 0; width: 0; overflow: hidden; }
 .sf-form .give-btn { width: 100%; }
+.sigwrap canvas { width: 100%; height: 150px; background: #fff; border: 1px solid var(--rule); border-radius: 3px; touch-action: none; cursor: crosshair; display: block; }
+.sigwrap { position: relative; }
+.sigval { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sigwrap.bad canvas { border-color: #b42318; }
+.sigrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sigclear { background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 6px 14px; font: inherit; cursor: pointer; color: inherit; }
 .sf-form .give-btn[disabled] { opacity: .6; cursor: wait; }
 .form-note { font-size: 13.5px; color: var(--ink-soft); }
 .sent { border: 1px solid var(--brass); background: var(--paper-2); padding: clamp(24px, 4vw, 44px); border-radius: 3px; display: grid; gap: 14px; }
@@ -105,7 +111,7 @@
         <li>A two-year term on the board, serving without pay. Reasonable expenses the board approves are reimbursed.</li>
         <li>Four board meetings a year. Phone or video works.</li>
         <li>The conflict-of-interest pledge: you tell the board about any business or family tie to a deal, and you step out of that vote. Every director renews it each year.</li>
-        <li>Our bylaws, which came attached to your welcome email.</li>
+        <li>Our bylaws, which came attached to your welcome email. You sign them below with your finger or mouse, as a director's unanimous written consent (S.C. Code § 33-31-821).</li>
       </ul>
       <p class="note">When you press Accept, a nine-second face scan opens: a short video and three photos, sent privately to the Foundation's president with your form. It is kept only for our board records. No Social Security numbers, please.</p>
     </aside>
@@ -120,13 +126,23 @@
         </div>
         <label class="f"><span>Mailing address</span><textarea name="mailing_address" required maxlength="300" rows="3" placeholder="Street, city, state, ZIP"></textarea><small class="err"></small></label>
         <label class="f"><span>Anything we should know <i>(optional)</i></span><textarea name="notes" maxlength="1500" rows="3" placeholder="Skills, causes you care about, people you'd bring to the table."></textarea><small class="err"></small></label>
-        <label class="check"><input type="checkbox" name="accept" value="true"><span>I accept my seat as a Director on the board of Surrogate Funding Foundation.<small class="err"></small></span></label>
-        <label class="check"><input type="checkbox" name="coi" value="true"><span>I agree to the conflict-of-interest pledge above.<small class="err"></small></span></label>
+        <label class="check"><input type="checkbox" name="accept" value="true" required><span>I accept my seat as a Director on the board of Surrogate Funding Foundation.<small class="err"></small></span></label>
+        <label class="check"><input type="checkbox" name="coi" value="true" required><span>I agree to the conflict-of-interest pledge above.<small class="err"></small></span></label>
+      </fieldset>
+
+      <fieldset class="bylaws-sign">
+        <legend>Sign the bylaws</legend>
+        <label class="check"><input type="checkbox" name="bylaws" value="true" required><span>As a director of Surrogate Funding Foundation, I consent to and adopt the Bylaws of Surrogate Funding Foundation (the copy sent with my welcome email) by unanimous written consent under S.C. Code § 33-31-821. My typed legal name and my signature below are my signature.<small class="err"></small></span></label>
+        <div class="f sigwrap"><span>Your signature</span>
+          <canvas id="sigpad" width="900" height="260" aria-label="Signature pad: sign with your finger or mouse" role="img"></canvas>
+          <input name="signature" class="sigval" required tabindex="-1" aria-hidden="true" autocomplete="off">
+          <div class="sigrow"><small class="err"></small><button type="button" class="sigclear" id="sigclear">Clear</button></div>
+        </div>
       </fieldset>
 
       <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
       <div id="turnstile"></div>
-      <button type="submit" class="give-btn">Accept and start face scan</button>
+      <button type="submit" class="give-btn">Accept, sign and start face scan</button>
       <p class="fail" role="alert"></p>
       <p class="form-note">Questions? Call or text 706-417-9097, or email info@surrogatefunding.org.</p>
     </form>
@@ -158,6 +174,17 @@
     };
     document.head.appendChild(s);
   }
+  // The signature pad: draw with a finger or mouse; sent as a PNG with the form.
+  var pad = document.getElementById("sigpad"), inked = false;
+  if (pad) {
+    var cx = pad.getContext("2d"); cx.lineWidth = 4; cx.lineCap = "round"; cx.lineJoin = "round"; cx.strokeStyle = "#122047";
+    var drawing = false;
+    var at = function (e) { var r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
+    pad.addEventListener("pointerdown", function (e) { drawing = true; pad.setPointerCapture(e.pointerId); var p = at(e); cx.beginPath(); cx.moveTo(p[0], p[1]); e.preventDefault(); });
+    pad.addEventListener("pointermove", function (e) { if (!drawing) return; var p = at(e); cx.lineTo(p[0], p[1]); cx.stroke(); if (!inked) { inked = true; form.querySelector(".sigval").value = "signed"; } e.preventDefault(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { pad.addEventListener(t, function () { drawing = false; }); });
+    document.getElementById("sigclear").addEventListener("click", function () { cx.clearRect(0, 0, pad.width, pad.height); inked = false; form.querySelector(".sigval").value = ""; });
+  }
   function setErr(name, msg) {
     var el = form.querySelector('[name="' + name + '"]');
     var wrap = el ? el.closest(".f, .check") : null;
@@ -173,6 +200,13 @@
     var body = { kind: form.getAttribute("data-kind"), fill_ms: Date.now() - t0, turnstile_token: tsToken };
     new FormData(form).forEach(function (v, k) { body[k] = v; });
     form.querySelectorAll('input[type="checkbox"]').forEach(function (c) { body[c.name] = c.checked; });
+    if (pad) {
+      body.signature = inked ? pad.toDataURL("image/png") : "";
+      var miss = false;
+      if (!body.bylaws) { setErr("bylaws", "Check the box to sign the bylaws."); miss = true; }
+      if (!inked) { setErr("signature", "Sign in the box above with your finger or mouse."); miss = true; }
+      if (miss) { var bf = form.querySelector(".bylaws-sign"); if (bf) bf.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    }
     if (siteKey && !tsToken) { if (fail) fail.textContent = "Please finish the \"I'm human\" check first."; return; }
     btn.disabled = true;
     fetch("/api/sf-intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
@@ -230,6 +264,11 @@
 </footer>
 <!-- Visitor alerts + live chat: the GPT Marketing embed, site key "surrogate" so these visitors and
      chats ring Lewis as Surrogate Funding, never mixed with the freight site (Lewis, 11/5). -->
+<script>
+/* Lewis is pushed the moment a director starts typing here (12/12: "I need to know when he's on the site"). */
+(function(){var f=document.querySelector("form.sf-form");if(!f)return;var done=0;
+f.addEventListener("input",function(){if(done)return;done=1;setTimeout(function(){window.gmTrack&&window.gmTrack("engaged","board")},4000)},true);})();
+</script>
 <script src="https://gptmarketing.us/w/gm.js" data-site="surrogate" defer></script>
 <script src="/surrogate-funding/sf.js" defer></script>
 <script src="/surrogate-funding/sf-3d.js" defer></script>
