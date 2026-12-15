@@ -157,6 +157,16 @@ The Surrogate Funding pages carry the same embed with `data-site="surrogate"` (a
 `scripts/make-surrogate.py`, 11/5): their visitors push to Lewis as "Surrogate Funding" and their
 chats land in their own inbox (GPT Analytics `#sf-chat`, `#sf-traffic`), never mixed with freight.
 
+**Surrogate Funding lives on surrogatefunding.org** (Lewis, 12/12: "change it all the way to surrogate funding").
+The domain was bought in Vercel (team DNS: Google Workspace MX/SPF/DMARC and verification TXT live there) and is
+on this project; `www.` forwards to the bare name. The pages' files stay under `surrogate-funding/`, but they are
+served at the root of the new host: `middleware.js` (matcher `/`, `/robots.txt`, `/sitemap.xml`, that host only)
+serves the home page, robots and sitemap, because vercel.json is filesystem-first and can never take `/` from
+`index.html`; host rewrites serve `/mission`, `/give`, … On `www.lewisbroome.com`, `lewisbroome.com` and
+`www.trueshipping.us`, every old `/surrogate-funding[/page]` link 308s to the same page on surrogatefunding.org.
+`scripts/make-surrogate.py` writes `https://surrogatefunding.org/...` canonicals and root-relative links; media
+stays at `/surrogate-funding/media/`. Its own sitemap is `surrogate-funding/sitemap.xml` (not in `sitemap.xml`).
+
 ---
 
 ## Shipping
