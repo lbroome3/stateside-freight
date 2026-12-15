@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.lewisbroome.com/az</loc>
     <lastmod>2026-10-11</lastmod>
@@ -70,5 +70,74 @@
     <image:image><image:loc>https://www.lewisbroome.com/assets/lewis-broome/lewis-broome-iii-headset.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.lewisbroome.com/assets/lewis-broome/lewis-broome-iii-studio-headshot-gray-suit.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.lewisbroome.com/assets/lewis-broome/lewis-broome-iii-drone-myrtle-beach.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.lewisbroome.com/flohom</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/og-flohom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/deck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/living.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/selahliving.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/baltimore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/national-harbor.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/virginia-beach.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.lewisbroome.com/assets/flohom/jersey-city.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-intro-poster.jpg</video:thumbnail_loc>
+      <video:title>FLOHOM: Live on the water</video:title>
+      <video:description>Luxury floating homes in North Myrtle Beach, Baltimore, National Harbor, Virginia Beach and Jersey City.</video:description>
+      <video:content_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-intro.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-15T18:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-north-myrtle-beach-poster.jpg</video:thumbnail_loc>
+      <video:title>FLOHOM North Myrtle Beach: houseboats at Barefoot Marina</video:title>
+      <video:description>Luxury houseboat stays at Barefoot Marina on the Intracoastal Waterway in North Myrtle Beach, SC.</video:description>
+      <video:content_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-north-myrtle-beach.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-15T18:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-baltimore-poster.jpg</video:thumbnail_loc>
+      <video:title>FLOHOM Baltimore: houseboat stays on the harbor</video:title>
+      <video:description>Floating home stays in Baltimore, MD with skyline views and rooftop fire pits.</video:description>
+      <video:content_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-baltimore.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-15T18:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-national-harbor-poster.jpg</video:thumbnail_loc>
+      <video:title>FLOHOM National Harbor: houseboats on the Potomac</video:title>
+      <video:description>Houseboat stays at National Harbor, MD by the Capital Wheel, minutes from Washington, D.C.</video:description>
+      <video:content_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-national-harbor.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-15T18:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-virginia-beach-poster.jpg</video:thumbnail_loc>
+      <video:title>FLOHOM Virginia Beach: houseboats on Rudee Inlet</video:title>
+      <video:description>Floating home stays on Rudee Inlet in Virginia Beach, VA.</video:description>
+      <video:content_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-virginia-beach.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-15T18:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-jersey-city-poster.jpg</video:thumbnail_loc>
+      <video:title>FLOHOM Jersey City: a houseboat with Manhattan views</video:title>
+      <video:description>A floating home stay in Jersey City, NJ with the Manhattan skyline across the water.</video:description>
+      <video:content_loc>https://www.lewisbroome.com/assets/videos/flohom/flohom-jersey-city.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-15T18:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>

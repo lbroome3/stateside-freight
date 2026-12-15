@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/flohom",
+      "destination": "/flohom.html"
+    },
+    {
+      "source": "/flohom/",
+      "destination": "/flohom.html"
+    },
+    {
+      "source": "/FLOHOM",
+      "destination": "/flohom.html"
+    },
+    {
+      "source": "/houseboats",
+      "destination": "/flohom.html"
+    },
+    {
       "source": "/home-classic",
       "destination": "/home-classic.html"
     },
@@ -1247,6 +1263,17 @@
         }
       ],
       "destination": "https://www.lewisbroome.com/zeus",
+      "permanent": false
+    },
+    {
+      "source": "/flohom",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.trueshipping.us"
+        }
+      ],
+      "destination": "https://www.lewisbroome.com/flohom",
       "permanent": false
     },
     {
