@@ -377,6 +377,13 @@ tr.new td{animation:flash 1.6s ease}
   var LT = { FTL: "", PARTIAL: " · Partial", LTL: " · LTL" };
 
   /* ---------- auth ---------- */
+  // A personal invite link fills in what Lewis already knows (Lewis, 12/17, for Tucker at NTG: "Create his portal"):
+  // /partner?company=…&name=…&email=…&phone=…&mc=…&dot=…&address=…&city=…&state=…&zip=…  Only visible fields; never the trap, never the password.
+  try {
+    var q = new URLSearchParams(location.search), PRE = { company: "suCompany", name: "suName", email: "suEmail", phone: "suPhone", mc: "suMc", dot: "suDot", address: "suAddr", city: "suCity", state: "suState", zip: "suZip" };
+    Object.keys(PRE).forEach(function (k) { var v = (q.get(k) || "").trim().slice(0, 120); if (v && $(PRE[k]) && !$(PRE[k]).value) $(PRE[k]).value = v; });
+    if (q.get("company") && !tok) { var hi = q.get("name") ? "Welcome, " + q.get("name").split(/\s+/)[0] + ". " : ""; setTimeout(function () { toast(hi + "Your portal is ready to set up."); }, 1500); }
+  } catch (e) {}
   ["focusin", "keydown"].forEach(function (ev) { $("signup").addEventListener(ev, function () { if (!started) started = Date.now(); }); });
   $("tabUp").onclick = function () { $("tabUp").classList.add("on"); $("tabIn").classList.remove("on"); $("signup").classList.remove("hidden"); $("signin").classList.add("hidden"); };
   $("tabIn").onclick = function () { $("tabIn").classList.add("on"); $("tabUp").classList.remove("on"); $("signin").classList.remove("hidden"); $("signup").classList.add("hidden"); };
