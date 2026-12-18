@@ -21,6 +21,13 @@ on the marketing root (8/13) and Lewis caught it in production.
 `/week`…). A new page without its rewrite is a page whose link 404s in a Facebook post.
 Add it to `sitemap.xml` too.
 
+**Every page goes into its site's llms.txt the same day** (Lewis, 12/18: "That's very important"). Each host
+serves its own `/llms.txt`, which points AI search tools to that site's main pages: `llms.txt` (lewisbroome.com),
+`llms-trueshipping.txt` (TrueShipping.us; `middleware.js` serves it at `/llms.txt` on that host) and
+`surrogate-funding/llms.txt` (surrogatefunding.org). GPT Marketing's is `llms.txt` in the `gpt-marketing-site`
+repo. A new public page gets a line (link plus one sentence from its own description) in its host's file, the
+same day it goes into the sitemap; a page that is removed comes out. Never list a private page, a price or a rate.
+
 **Lewis is told the moment anyone starts any form.** `engage.js` is included on all seven
 form pages (`<script src="/engage.js" data-form="…" defer>`): four seconds after the first
 keystroke it posts `{stage:"engaged", form, fields}` to `/api/web-lead`, once per page
