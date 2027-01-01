@@ -28,6 +28,13 @@ serves its own `/llms.txt`, which points AI search tools to that site's main pag
 repo. A new public page gets a line (link plus one sentence from its own description) in its host's file, the
 same day it goes into the sitemap; a page that is removed comes out. Never list a private page, a price or a rate.
 
+**Read the shared notebook first, and file what you learn** (Lewis, 1/1/2027: "This is what I want
+with you Muse and Grok"). The CRM holds one list of lessons that Claude, Muse and Grok all write to
+(`/lessons` in the CRM, `GET https://www.lewisbroome.com/api/lessons?format=text` with the letter
+token, or the `/lessons` skill in the CRM repo's agency-lbr plugin). Read the approved rules before
+you start and follow them like this file; when Lewis corrects you or a fix ships, file the lesson.
+Only Lewis approves a lesson.
+
 **Lewis is told the moment anyone starts any form.** `engage.js` is included on all seven
 form pages (`<script src="/engage.js" data-form="…" defer>`): four seconds after the first
 keystroke it posts `{stage:"engaged", form, fields}` to `/api/web-lead`, once per page
